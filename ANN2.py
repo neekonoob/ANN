@@ -9,8 +9,8 @@ import warnings
 warnings.filterwarnings("ignore")
 # 1. Load dataset
 
-file_id = '1TWPR8CQub5oBTIOpqdkbNqlkWvR4Xq-o'
-file_url = 'https://drive.google.com/uc?id=1TWPR8CQub5oBTIOpqdkbNqlkWvR4Xq-o'
+file_id = "1lj8r6ikxXqNK2jCkBi6-nxkMe6_YPySy"
+file_url = "https://drive.google.com/uc?id=1lj8r6ikxXqNK2jCkBi6-nxkMe6_YPySy"
 df = pd.read_csv(file_url)
 df.columns = df.columns.str.strip()
 
