@@ -4,7 +4,9 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score , classification_report
 # input database 
-df = pd.read_csv("E:\\py\\random project\\ANN\\predictive_maintenance.csv") # THAY ĐƯỜNG DẪN ĐẾN FILE CSV CỦA BẠN
+file_id = '1TWPR8CQub5oBTIOpqdkbNqlkWvR4Xq-o'
+file_url = 'https://drive.google.com/uc?id=1TWPR8CQub5oBTIOpqdkbNqlkWvR4Xq-o'
+df = pd.read_csv(file_url)
 df.columns = df.columns.str.strip() # loại bỏ khaong trắng ở đầu và cuối tên cột
 df = df.drop(columns=["Type"])
 
@@ -59,5 +61,8 @@ new_machine_scaled = scaler.transform(new_machine)
 proba = model.predict_proba(new_machine_scaled)
 
 probability = proba[0][1] * 100
-
+if probability > 90 :
+    print ("machine fail ❌")
+else :
+    print ("everything OK ✅")
 print(f"Failure probability: {probability:.2f}%")

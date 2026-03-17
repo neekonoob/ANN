@@ -4,9 +4,14 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPRegressor
 from sklearn.metrics import mean_absolute_error, r2_score , mean_squared_error
 from sklearn.metrics import classification_report 
+
+import warnings
+warnings.filterwarnings("ignore")
 # 1. Load dataset
 
-df = pd.read_csv("E:\\py\\random project\\ANN\\Data (1).csv")   # sửa path nếu cần
+file_id = '1TWPR8CQub5oBTIOpqdkbNqlkWvR4Xq-o'
+file_url = 'https://drive.google.com/uc?id=1TWPR8CQub5oBTIOpqdkbNqlkWvR4Xq-o'
+df = pd.read_csv(file_url)
 df.columns = df.columns.str.strip()
 
 cols = ["Su","Sy","A5","Bhn","HV"]
